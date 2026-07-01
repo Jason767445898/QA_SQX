@@ -17,6 +17,7 @@ stratevo:
   generations: 50
   market: us
   results_dir: evolution_results
+  demo: true
 trading:
   symbol: XAUUSD
   timeframe: H1

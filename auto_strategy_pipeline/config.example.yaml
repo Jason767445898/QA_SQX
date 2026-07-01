@@ -16,6 +16,8 @@ stratevo:
   results_dir: "evolution_results"
   market: "us"
   generations: 50
+  demo: true
+  # data_dir: "/path/to/csv/data"  # demo: false 时必填
 
 mc:
   engine: "custom"

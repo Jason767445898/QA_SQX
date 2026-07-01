@@ -86,9 +86,10 @@ llm:
 stratevo:
   cmd: "stratevo"
   results_dir: "evolution_results"
-  market: "us"         # cn / us / crypto
+  market: "us"         # cn / us / crypto / a-share
   generations: 50      # 演化代数（越大越精细，越慢）
-  population_size: 100 # 种群大小
+  demo: true           # demo 模式：使用内置样例数据，30 秒跑通验证
+  # data_dir: ""       # 真实数据 CSV 目录（demo: false 时必填）
 
 # ─── 蒙特卡洛仿真 ───
 mc:
@@ -281,6 +282,21 @@ auto_strategy_pipeline/
 ---
 
 ## 常见问题
+
+### Q: 如何从 Demo 模式切换到真实数据？
+
+A: 编辑 `config.yaml`：
+
+```yaml
+stratevo:
+  demo: false                    # 关闭 demo 模式
+  data_dir: "/path/to/csv"       # 指定 CSV 数据目录
+  market: "us"                   # 对应市场类型
+```
+
+Stratevo 支持 `crypto`、`us`、`cn`（A 股）市场。数据目录需包含对应市场的 CSV 文件。首次运行可加 `download: true` 自动下载。
+
+> 💡 **调试建议**：先用 `demo: true` 验证流水线全链路跑通（~30秒），再切换到真实数据。
 
 ### Q: macOS 上能完整运行吗？
 

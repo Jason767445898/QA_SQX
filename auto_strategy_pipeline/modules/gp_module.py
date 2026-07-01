@@ -77,7 +77,10 @@ def run_gp_evolution(config: dict) -> StrategyJSON:
         "evolve",
         "--market", sc.get("market", "us"),
         "--generations", str(sc.get("generations", 50)),
+        "--results-dir", sc.get("results_dir", "evolution_results"),
     ]
+    if sc.get("demo", True):
+        cmd.append("--demo")
 
     logger.info("Running: %s", " ".join(cmd))
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
