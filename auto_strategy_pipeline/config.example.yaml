@@ -16,7 +16,6 @@ stratevo:
   results_dir: "evolution_results"
   market: "us"
   generations: 50
-  population_size: 100
 
 mc:
   engine: "custom"

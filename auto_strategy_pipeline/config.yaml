@@ -16,7 +16,6 @@ stratevo:
   cmd: stratevo
   generations: 50
   market: us
-  population_size: 100
   results_dir: evolution_results
 trading:
   symbol: XAUUSD

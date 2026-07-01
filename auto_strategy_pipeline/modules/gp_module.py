@@ -77,7 +77,6 @@ def run_gp_evolution(config: dict) -> StrategyJSON:
         "evolve",
         "--market", sc.get("market", "us"),
         "--generations", str(sc.get("generations", 50)),
-        "--population-size", str(sc.get("population_size", 100)),
     ]
 
     logger.info("Running: %s", " ".join(cmd))
