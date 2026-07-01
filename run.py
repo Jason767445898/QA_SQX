@@ -1,12 +1,32 @@
 #!/usr/bin/env python3
-"""Launch AutoStrategyPipeline from project root."""
+"""AutoStrategyPipeline — Entry point."""
+
 import sys
-from pathlib import Path
+import logging
 
-# Ensure project root is on path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import Qt
 
-from auto_strategy_pipeline.main import main
+from ui.main_window import MainWindow
+
+
+def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    )
+
+    QApplication.setHighDpiScaleFactorRoundingPolicy(
+        Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
+    )
+    app = QApplication(sys.argv)
+    app.setApplicationName("AutoStrategyPipeline")
+
+    window = MainWindow()
+    window.show()
+
+    sys.exit(app.exec())
+
 
 if __name__ == "__main__":
     main()
