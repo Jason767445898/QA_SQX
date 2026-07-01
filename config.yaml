@@ -2,6 +2,8 @@ decision:
   mc_maxdd_upper_bound: 30
   mc_pf_lower_bound: 1
   wf_min_avg_pf: 1
+generator:
+  population: 20
 llm:
   api_key: sk-6a2c0db343a348d599898270ec70171d
   base_url: https://api.deepseek.com
@@ -14,13 +16,13 @@ mc:
   iterations: 1000
 stratevo:
   cmd: stratevo
+  data_dir: ''
+  demo: true
   engine: custom
   generations: 5
   market: us
   results_dir: evolution_results
-  demo: true
-generator:
-  population: 20
+  symbols: ''
 trading:
   symbol: XAUUSD
   timeframe: H1
