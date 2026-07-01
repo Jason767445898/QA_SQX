@@ -7,7 +7,7 @@ generator:
 llm:
   api_key: sk-6a2c0db343a348d599898270ec70171d
   base_url: https://api.deepseek.com
-  max_tokens: 4096
+  max_tokens: 256000
   model: deepseek-v4-flash
   temperature: 0
 mc:

@@ -15,7 +15,7 @@ from modules.schemas import (
     WalkForwardWindow,
 )
 
-_PROJECT_ROOT = Path(__file__).resolve().parent
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
 logger = logging.getLogger(__name__)
 
 

@@ -92,11 +92,13 @@ def translate_strategy(strategy: StrategyJSON, config: dict) -> str:
                     {"role": "user", "content": prompt},
                 ],
                 temperature=llm_cfg.get("temperature", 0.3),
-                max_tokens=llm_cfg.get("max_tokens", 4096),
+                max_tokens=llm_cfg.get("max_tokens", 256000),
             )
             mq5_code = _extract_mq5_code(response.choices[0].message.content or "")
             if not mq5_code:
                 raise ValueError("Empty response from LLM")
+            if "OnDeinit" not in mq5_code and "void On" not in mq5_code:
+                raise ValueError("Incomplete MQ5 output (missing core functions)")
             break
         except Exception as e:
             logger.warning("Attempt %d failed: %s", attempt, e)
