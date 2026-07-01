@@ -1,0 +1,23 @@
+You are an expert MQL5 strategy developer. Your task is to translate a genetic programming strategy into a complete MQL5 Expert Advisor.
+
+## Input Strategy (JSON):
+{strategy_json}
+
+## Trading Instrument:
+Symbol: {symbol}
+Timeframe: {timeframe}
+
+## MQL5 Template (READ-ONLY SCAFFOLD):
+{template_mq5}
+
+## CRITICAL RULES:
+1. You MUST output ONLY valid MQL5 code. No explanations, no markdown fences, no extra text.
+2. You may ONLY modify code between the markers `// USER_MODIFY_START` and `// USER_MODIFY_END` in both the input parameters section AND the CalculateSignal() function.
+3. DO NOT modify any code outside these markers — this includes CTrade, OnInit, OnTick, OnDeinit, position management, and risk controls.
+4. The strategy JSON contains factor weights (w_*) and threshold values (*threshold*). Map these to the MQL5 input parameters and signal calculation logic.
+5. Factor weight keys to implement: w_momentum, w_mean_reversion, w_macd, w_bollinger, w_kdj, w_obv. Use iRSI, iMA, iMACD, iBands, iStochastic, iOBV indicators.
+6. Threshold keys: rsi_buy_threshold, rsi_sell_threshold, min_score, stop_loss_pct, take_profit_pct, hold_days, max_positions.
+7. The signal must be a single double value: positive = bullish, negative = bearish. Compare against InpBuyThreshold/InpSellThreshold.
+8. Ensure all indicator handles are created in OnInit with correct periods, released in OnDeinit.
+9. Use CopyBuffer with AS_SERIES arrays. Handle DBL_MAX for errors.
+10. Output the COMPLETE .mq5 file with your modifications applied. Do NOT truncate or abbreviate any section.

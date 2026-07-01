@@ -1,0 +1,35 @@
+mt5:
+  metaeditor_path:
+    win: "C:/Program Files/MetaTrader 5/MetaEditor.exe"
+    mac: null
+
+llm:
+  provider: "deepseek"
+  api_key: ""
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com/v1"
+  temperature: 0.3
+  max_tokens: 4096
+
+stratevo:
+  cmd: "stratevo"
+  results_dir: "evolution_results"
+  market: "us"
+  generations: 50
+  population_size: 100
+
+mc:
+  engine: "custom"
+  iterations: 1000
+  confidence: 90
+
+decision:
+  mc_pf_lower_bound: 1.2
+  mc_maxdd_upper_bound: 30
+  wf_min_avg_pf: 1.0
+
+trading:
+  symbol: "XAUUSD"
+  timeframe: "H1"
+
+skip_compilation: false
