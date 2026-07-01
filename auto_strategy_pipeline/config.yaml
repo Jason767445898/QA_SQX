@@ -3,8 +3,8 @@ decision:
   mc_pf_lower_bound: 1
   wf_min_avg_pf: 1
 llm:
-  api_key: "sk-6a2c0db343a348d599898270ec70171d"
-  base_url: https://api.deepseek.com/v1
+  api_key: sk-6a2c0db343a348d599898270ec70171d
+  base_url: https://api.deepseek.com
   max_tokens: 4096
   model: deepseek-v4-flash
   temperature: 0
@@ -14,10 +14,10 @@ mc:
   iterations: 1000
 stratevo:
   cmd: stratevo
-  generations: 50
+  generations: 5
   market: us
+  population_size: 0
   results_dir: evolution_results
-  demo: true
 trading:
   symbol: XAUUSD
   timeframe: H1

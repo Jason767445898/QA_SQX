@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
+import re
+import shutil
 import subprocess
 from pathlib import Path
 from .schemas import StrategyDNA, StrategyJSON, StrategyResult, WalkForwardWindow
@@ -21,6 +23,17 @@ def _extract_dna(data: dict) -> StrategyDNA:
         elif key.startswith("w_") or "threshold" in key.lower():
             dna.extra[key] = value
     return dna
+
+
+def _find_results_dir(stdout: str, fallback: str) -> Path:
+    """Parse 'Results saved to: <path>' from Stratevo stdout.
+    
+    Demo mode saves to a temp dir, ignoring --results-dir.
+    """
+    match = re.search(r"Results saved to:\s*(.+)", stdout)
+    if match:
+        return Path(match.group(1).strip())
+    return Path(fallback)
 
 
 def _parse_latest_json(filepath: Path) -> StrategyJSON:
@@ -88,10 +101,18 @@ def run_gp_evolution(config: dict) -> StrategyJSON:
         logger.error("Stratevo stderr: %s", result.stderr)
         raise subprocess.CalledProcessError(result.returncode, cmd, result.stderr)
 
-    results_dir = Path(sc.get("results_dir", "evolution_results"))
+    # Parse actual results directory from stdout (demo mode ignores --results-dir)
+    results_dir = _find_results_dir(result.stdout, sc.get("results_dir", "evolution_results"))
     latest_file = results_dir / "latest.json"
     if not latest_file.exists():
         raise FileNotFoundError(f"Expected output not found: {latest_file}")
+
+    # Copy latest.json to configured results_dir for consistency
+    configured_dir = Path(sc.get("results_dir", "evolution_results"))
+    if results_dir.resolve() != configured_dir.resolve():
+        configured_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(latest_file, configured_dir / "latest.json")
+        logger.info("Copied results from %s to %s", results_dir, configured_dir)
 
     strategy = _parse_latest_json(latest_file)
 

@@ -85,8 +85,8 @@ class PipelineStateMachine(QObject):
         worker.finished.connect(on_finish)
         worker.error.connect(self._on_worker_error)
         worker.progress.connect(lambda msg: self.progress_updated.emit(msg, 0))
-        worker.finished.connect(lambda w=worker: self._cleanup_worker(w))
-        worker.error.connect(lambda msg, w=worker: self._cleanup_worker(w))
+        worker.finished.connect(lambda _result, w=worker: self._cleanup_worker(w))
+        worker.error.connect(lambda _msg, w=worker: self._cleanup_worker(w))
         worker.start()
         return worker
 

@@ -36,15 +36,26 @@ def _load_mq5_template() -> str:
 def _extract_mq5_code(response_text: str) -> str:
     """Extract MQL5 code from LLM response, stripping markdown fences."""
     code = response_text.strip()
+    if not code:
+        return ""
+
     fence_pattern = r"```(?:mql5|mql4|mq5|cpp|c\+\+)?\s*\n(.*?)```"
     match = re.search(fence_pattern, code, re.DOTALL | re.IGNORECASE)
     if match:
         code = match.group(1).strip()
+
     if code.startswith("//+") or code.startswith("#property"):
         return code
     if "//+---" in code:
         start = code.index("//+---")
         return code[start:].strip()
+
+    mql_markers = ["#property", "input ", "OnInit", "OnTick", "void On"]
+    for marker in mql_markers:
+        idx = code.find(marker)
+        if idx >= 0:
+            return code[idx:].strip()
+
     return code
 
 
