@@ -34,6 +34,7 @@ def _custom_bootstrap(
 
     sim_returns = np.zeros(iterations)
     sim_drawdowns = np.zeros(iterations)
+    sim_pfs = np.zeros(iterations)
 
     for i in range(iterations):
         sampled = rng.choice(returns, size=n, replace=True)
@@ -44,10 +45,11 @@ def _custom_bootstrap(
         drawdown = (cumulative - peak) / np.maximum(peak, 1e-8)
         sim_drawdowns[i] = np.min(drawdown)
 
-    sim_pf = np.maximum(
-        -sim_returns[sim_returns < 0].sum() / max(sim_returns[sim_returns > 0].sum(), 1e-8),
-        1e-8,
-    )
+        period_returns = np.diff(cumulative) / np.maximum(np.abs(cumulative[:-1]), 1e-8)
+        gross_profit = period_returns[period_returns > 0].sum()
+        gross_loss = abs(period_returns[period_returns < 0].sum())
+        sim_pfs[i] = gross_profit / max(gross_loss, 1e-8)
+
     sim_sharpe = np.mean(returns) / max(np.std(returns), 1e-8) * np.sqrt(252)
 
     alpha = (100 - confidence) / 100
@@ -59,6 +61,8 @@ def _custom_bootstrap(
     )
 
     ruin_prob = np.mean(sim_drawdowns <= -0.50)
+    pf_ci_low = float(np.percentile(sim_pfs, alpha * 100))
+    pf_ci_high = float(np.percentile(sim_pfs, (1 - alpha / 2) * 100))
 
     return MCResult(
         mean_return=float(np.mean(sim_returns)),
@@ -68,8 +72,8 @@ def _custom_bootstrap(
         cvar_95=float(cvar_95),
         max_drawdown_mean=float(np.mean(sim_drawdowns)),
         max_drawdown_median=float(np.median(sim_drawdowns)),
-        profit_factor_ci_low=float(sim_pf * 0.8),
-        profit_factor_ci_high=float(sim_pf * 1.2),
+        profit_factor_ci_low=pf_ci_low,
+        profit_factor_ci_high=pf_ci_high,
         sharpe_ci_low=float(sim_sharpe - 1.96 * np.std(returns) / np.sqrt(n)),
         sharpe_ci_high=float(sim_sharpe + 1.96 * np.std(returns) / np.sqrt(n)),
         ruin_probability=float(ruin_prob),
