@@ -1,0 +1,18 @@
+# Secrets
+config.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# Generated
+outputs/
+evolution_results/
+logs/
+
+# IDE
+.omo/
